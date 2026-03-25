@@ -59,11 +59,12 @@ public class SauceDemoTests {
     //Login
 
     @Test(enabled = true, priority = 1)
-    public void login() {
+    public void login() throws InterruptedException {
         driver.findElement(By.id("user-name")).sendKeys("standard_user");
         driver.findElement(By.id("password")).sendKeys("secret_sauce");
         driver.findElement(By.className("btn_action")).click();
-        AssertJUnit.assertEquals("Products", driver.findElement(By.className("product_label")).getText());
+        Thread.sleep(1000);
+        AssertJUnit.assertEquals("Products", driver.findElement(By.className("title")).getText());
     }
 
     //Before test

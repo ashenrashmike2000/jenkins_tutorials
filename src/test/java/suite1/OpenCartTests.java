@@ -22,7 +22,6 @@ public class OpenCartTests {
     String browser = System.getProperty("browser");
 
     private WebDriver driver;
-    private String url = "http://opencart.abstracta.us/";
     String searchField = "//*[@id='search']/input";
     String result = "//*[@id=\"content\"]/div[3]/div/div/div[1]/a/img";
     String query = "Macbook Air";
@@ -31,6 +30,7 @@ public class OpenCartTests {
     //Test to launch browser with url
     @Test
     public void launchSite() {
+        String url = "http://opencart.abstracta.us/";
         driver.get(url);
         String title = driver.getTitle();
         //Your Store
@@ -87,7 +87,7 @@ public class OpenCartTests {
         }
     }
 
-    //hooks - to tear down after test is executed
+    //hooks - to tear down after the test is executed
     @AfterTest
     public void afterTest() {
         driver.quit();
